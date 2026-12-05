@@ -54,8 +54,9 @@ while flag_play:
 
      # изменение состояний объектов:
     keys = pg.mouse.get_pressed()
+    x1, y1 = pg.mouse.get_pos()
     if keys[1]:
-        x1, y1 = pg.mouse.get_pos()
+
         distance = math.sqrt((x1 - x) ** 2 + (y1 - y) ** 2)
         if distance <= r:
             x = random.randint(r, WIDTH - r)
@@ -63,14 +64,20 @@ while flag_play:
             r = 30
 
     if keys[0]:
-        r+=1
+        distance = math.sqrt((x1 - x) ** 2 + (y1 - y) ** 2)
+        if distance <= r:
+            r+=1
         if r>= 200:
             r = 200
 
+
     if keys[2]:
-        r-=1
+        distance = math.sqrt((x1 - x) ** 2 + (y1 - y) ** 2)
+        if distance <= r:
+            r-=1
         if r <= 30:
             r = 30
+            distance = math.sqrt((x1 - x) ** 2 + (y1 - y) ** 2)
 
 
 
